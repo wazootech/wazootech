@@ -84,7 +84,7 @@ release can't change your page.
 | `@wazootech/worlds-indexeddb` | npm | 0.3.5 | [worlds-indexeddb](https://github.com/wazootech/worlds-indexeddb) |
 | `@wazootech/sparql-engine` | npm | 0.5.12 | [sparql-engine](https://github.com/wazootech/sparql-engine) |
 | `@wazootech/client` | npm | 0.7.2 | [wazoo-client-ts](https://github.com/wazootech/wazoo-client-ts) |
-| `@wazootech/worlds-client` | npm | 0.8.3 | [worlds-client-ts](https://github.com/wazootech/worlds-client-ts) |
+| `@wazootech/worlds-client` | npm | 0.8.4 | [worlds-client-ts](https://github.com/wazootech/worlds-client-ts) |
 | `@wazootech/tools` | npm | 0.2.2 | [wazoo-tools](https://github.com/wazootech/wazoo-tools) |
 
 <!-- /versions-table -->
