@@ -28,12 +28,12 @@ the repositories that make up the platform.
 | **Control plane** | [wazoo-api](https://github.com/wazootech/wazoo-api) | Platform API for organizations, worlds, tokens, usage and billing |
 | **Data plane** | [worlds-api](https://github.com/wazootech/worlds-api) | World data, lifecycle, storage and keys; search, SPARQL, import and export |
 | **Management UI** | [wazoo-console](https://github.com/wazootech/wazoo-console) | The web console for managing world models |
-| **Clients** | [wazoo-client-ts](https://github.com/wazootech/wazoo-client-ts) | `@wazoo/client` — TypeScript client for the platform API |
-| | [worlds-client-ts](https://github.com/wazootech/worlds-client-ts) | `@worlds/client` — generated client for the data-plane API |
-| **Core SDK** | [worlds-sdk-ts](https://github.com/wazootech/worlds-sdk-ts) | `@worlds/sdk` — embeddable SDK for in-process graph operations |
+| **Clients** | [wazoo-client-ts](https://github.com/wazootech/wazoo-client-ts) | `@wazootech/client` — TypeScript client for the platform API |
+| | [worlds-client-ts](https://github.com/wazootech/worlds-client-ts) | `@wazootech/worlds-client` — generated client for the data-plane API |
+| **Core SDK** | [worlds-sdk-ts](https://github.com/wazootech/worlds-sdk-ts) | `@wazootech/worlds-sdk` — embeddable SDK for in-process graph operations |
 | | [worlds-kit](https://github.com/wazootech/worlds-kit) | RDF-native React composition framework for Worlds |
-| **Engine** | [sparql-engine](https://github.com/wazootech/sparql-engine) | `@wazoo/sparql-engine` — zero-dependency SPARQL 1.1/1.2 engine |
-| **Agent tooling** | [wazoo-tools](https://github.com/wazootech/wazoo-tools) | `@wazoo/tools` — AI SDK tools over Worlds knowledge graphs |
+| **Engine** | [sparql-engine](https://github.com/wazootech/sparql-engine) | `@wazootech/sparql-engine` — zero-dependency SPARQL 1.1/1.2 engine |
+| **Agent tooling** | [wazoo-tools](https://github.com/wazootech/wazoo-tools) | `@wazootech/tools` — AI SDK tools over Worlds knowledge graphs |
 | | [wazoo-cli](https://github.com/wazootech/wazoo-cli) | Command-line access with SHACL validation and SPARQL querying |
 | | [wazoo-skills](https://github.com/wazootech/wazoo-skills) | Agent skills for the platform, via `npx skills add wazootech/wazoo-skills` |
 | **Storage** | [worlds-cloudflare](https://github.com/wazootech/worlds-cloudflare) | Cloudflare D1 adapter — the backend used by the hosted platform |
@@ -57,7 +57,7 @@ and nothing here needs to be kept in sync with it beyond the link working.
                    │                            │
           wazoo-client-ts              worlds-client-ts
                    │                            │
-                   └─────────── @worlds/sdk ─────┘
+                   └────────── worlds-sdk-ts ────┘
                           (in-process graph ops)
                                  │
                     ┌────────────┴────────────┐
