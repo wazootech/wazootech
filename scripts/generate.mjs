@@ -58,19 +58,19 @@ const PACKAGES = {
   "wazoo-api": null,
   "worlds-api": null,
   "wazoo-console": null,
-  "wazoo-client-ts": "@wazoo/client",
-  "worlds-client-ts": "@worlds/client",
-  "worlds-sdk-ts": "@worlds/sdk",
-  "worlds-kit": "@wazoo/worlds-kit",
-  "sparql-engine": "@wazoo/sparql-engine",
-  "wazoo-tools": "@wazoo/tools",
+  "wazoo-client-ts": "@wazootech/client",
+  "worlds-client-ts": "@wazootech/worlds-client",
+  "worlds-sdk-ts": "@wazootech/worlds-sdk",
+  "worlds-kit": "@wazootech/worlds-kit",
+  "sparql-engine": "@wazootech/sparql-engine",
+  "wazoo-tools": "@wazootech/tools",
   "wazoo-cli": null,
   "wazoo-skills": null,
-  "worlds-libsql": "@worlds/libsql",
-  "worlds-sqlite": "@worlds/sqlite",
-  "worlds-postgres": "@worlds/postgres",
-  "worlds-cloudflare": "@worlds/cloudflare",
-  "worlds-indexeddb": "@worlds/indexeddb",
+  "worlds-libsql": "@wazootech/worlds-libsql",
+  "worlds-sqlite": "@wazootech/worlds-sqlite",
+  "worlds-postgres": "@wazootech/worlds-postgres",
+  "worlds-cloudflare": "@wazootech/worlds-cloudflare",
+  "worlds-indexeddb": "@wazootech/worlds-indexeddb",
   "docs.wazoo.dev": null,
   "wazoo.dev": null,
 };
@@ -102,12 +102,12 @@ function ghJson(args) {
 async function packageVersion(pkg) {
   if (!pkg) return null;
   try {
-    const res = await fetch(`https://jsr.io/${pkg}/meta.json`, {
+    const res = await fetch(`https://registry.npmjs.org/${pkg}/latest`, {
       headers: { accept: "application/json" },
     });
     if (!res.ok) return null;
     const meta = await res.json();
-    return typeof meta.latest === "string" ? meta.latest : null;
+    return typeof meta.version === "string" ? meta.version : null;
   } catch {
     return null;
   }
@@ -170,7 +170,7 @@ async function renderInstallTable(repos) {
       ? `[${name}](https://github.com/${OWNER}/${name})`
       : name;
     rows.push(
-      `| \`${pkg}\` | JSR | ${version ?? "_unpublished_"} | ${repoCell} |`,
+      `| \`${pkg}\` | npm | ${version ?? "_unpublished_"} | ${repoCell} |`,
     );
   }
   return [
