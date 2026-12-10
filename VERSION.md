@@ -20,14 +20,14 @@ as a supported combination.
 | [wazoo-api](https://github.com/wazootech/wazoo-api) | current | — | — |
 | [worlds-api](https://github.com/wazootech/worlds-api) | current | — | — |
 | [wazoo-console](https://github.com/wazootech/wazoo-console) | current | — | — |
-| [wazoo-client-ts](https://github.com/wazootech/wazoo-client-ts) | current | `@wazootech/client` | 0.7.2 |
-| [worlds-client-ts](https://github.com/wazootech/worlds-client-ts) | current | `@wazootech/worlds-client` | 0.8.4 |
+| [wazoo-client-ts](https://github.com/wazootech-archive/wazoo-client-ts) | current | `@wazootech/client` | 0.7.2 |
+| [worlds-client-ts](https://github.com/wazootech-archive/worlds-client-ts) | current | `@wazootech/worlds-client` | 0.8.4 |
 | [worlds-sdk-ts](https://github.com/wazootech/worlds-sdk-ts) | current | `@wazootech/worlds-sdk` | 0.11.6 |
 | [worlds-kit](https://github.com/wazootech/worlds-kit) | current | `@wazootech/worlds-kit` | 0.1.2 |
 | [sparql-engine](https://github.com/wazootech/sparql-engine) | current | `@wazootech/sparql-engine` | 0.5.12 |
 | [wazoo-tools](https://github.com/wazootech/wazoo-tools) | current | `@wazootech/tools` | 0.2.2 |
 | [wazoo-cli](https://github.com/wazootech/wazoo-cli) | current | — | — |
-| [wazoo-skills](https://github.com/wazootech/wazoo-skills) | current | — | — |
+| [wazoo-skills](https://github.com/wazootech-archive/wazoo-skills) | current | — | — |
 | [worlds-libsql](https://github.com/wazootech/worlds-libsql) | current | `@wazootech/worlds-libsql` | 0.7.5 |
 | [worlds-sqlite](https://github.com/wazootech/worlds-sqlite) | current | `@wazootech/worlds-sqlite` | 0.8.5 |
 | [worlds-postgres](https://github.com/wazootech/worlds-postgres) | current | `@wazootech/worlds-postgres` | 0.4.4 |
