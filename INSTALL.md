@@ -83,8 +83,8 @@ release can't change your page.
 | `@wazootech/worlds-cloudflare` | npm | 0.15.9 | [worlds-cloudflare](https://github.com/wazootech/worlds-cloudflare) |
 | `@wazootech/worlds-indexeddb` | npm | 0.3.5 | [worlds-indexeddb](https://github.com/wazootech/worlds-indexeddb) |
 | `@wazootech/sparql-engine` | npm | 0.5.12 | [sparql-engine](https://github.com/wazootech/sparql-engine) |
-| `@wazootech/client` | npm | 0.7.2 | [wazoo-client-ts](https://github.com/wazootech/wazoo-client-ts) |
-| `@wazootech/worlds-client` | npm | 0.8.4 | [worlds-client-ts](https://github.com/wazootech/worlds-client-ts) |
+| `@wazootech/client` | npm | 0.7.2 | [wazoo-client-ts](https://github.com/wazootech-archive/wazoo-client-ts) |
+| `@wazootech/worlds-client` | npm | 0.8.4 | [worlds-client-ts](https://github.com/wazootech-archive/worlds-client-ts) |
 | `@wazootech/tools` | npm | 0.2.2 | [wazoo-tools](https://github.com/wazootech/wazoo-tools) |
 
 <!-- /versions-table -->
@@ -125,7 +125,7 @@ npm install @wazootech/tools @wazootech/worlds-sdk @wazootech/sparql-engine ai z
 | Capability                             | Package            | Repository                                                |
 | -------------------------------------- | ------------------ | --------------------------------------------------------- |
 | AI SDK tools over Worlds graphs        | `@wazootech/tools` | [wazoo-tools](https://github.com/wazootech/wazoo-tools)   |
-| Prebuilt agent skills for the platform | via `npx`          | [wazoo-skills](https://github.com/wazootech/wazoo-skills) |
+| Prebuilt agent skills for the platform | via `npx`          | [wazoo-skills](https://github.com/wazootech-archive/wazoo-skills) |
 | SPARQL from the command line           | not published      | [wazoo-cli](https://github.com/wazootech/wazoo-cli)       |
 
 To install the packaged agent skills into a harness:

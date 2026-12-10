@@ -38,12 +38,12 @@ The curated view of the platform — the ones worth reading first — is the tab
 | [stream](https://github.com/wazootech/stream) | OBS scenes, overlays, and session templates for the Wazoo stream |
 | [wazoo-api](https://github.com/wazootech/wazoo-api) | Wazoo Platform API server for organizations, worlds, tokens, billing, and usage. |
 | [wazoo-cli](https://github.com/wazootech/wazoo-cli) | _(no description)_ |
-| [wazoo-client-ts](https://github.com/wazootech/wazoo-client-ts) | TypeScript client for the Wazoo Platform API generated from OpenAPI |
+| [wazoo-client-ts](https://github.com/wazootech-archive/wazoo-client-ts) | TypeScript client for the Wazoo Platform API generated from OpenAPI |
 | [wazoo-console](https://github.com/wazootech/wazoo-console) | Wazoo Console for managing world models. |
 | [wazoo-diagrams](https://github.com/wazootech/wazoo-diagrams) | Hand-inked, interactive Colorfigures diagrams explaining how Wazoo works — an illustrated gallery. |
 | [wazoo-hermes](https://github.com/wazootech/wazoo-hermes) | Wazoo memory provider for Hermes Agent: typed RDF memories, hybrid search, SPARQL |
 | [wazoo-openbot](https://github.com/wazootech/wazoo-openbot) | Wazoo memory plugin for OpenBot: search, SPARQL, and import tools for any agent |
-| [wazoo-skills](https://github.com/wazootech/wazoo-skills) | Agent skills for the Wazoo platform, installed with npx skills add wazootech/wazoo-skills |
+| [wazoo-skills](https://github.com/wazootech-archive/wazoo-skills) | Agent skills for the Wazoo platform, installed with npx skills add wazootech/wazoo-skills |
 | [wazoo-tools](https://github.com/wazootech/wazoo-tools) | AI SDK tools and integration for Wazoo and Worlds knowledge graphs. |
 | [wazoo-voice-agent](https://github.com/wazootech/wazoo-voice-agent) | Voice agent demo: streaming STT, Worlds recall, streaming TTS |
 | [wazoo.dev](https://github.com/wazootech/wazoo.dev) | 🔮 Wazoo's official company website. |
@@ -55,7 +55,7 @@ The curated view of the platform — the ones worth reading first — is the tab
 | [workspace](https://github.com/wazootech/workspace) | Canonical launchpoint for local Wazoo development. |
 | [workspace-cli](https://github.com/wazootech/workspace-cli) | Reusable multi-repo workspace CLI (check, sync, update, worktrees, env sync). Deno, git-native worktree discovery. |
 | [worlds-api](https://github.com/wazootech/worlds-api) | Worlds Platform - HTTP API for knowledge graphs. Import, export, search, SPARQL. Deployable standalone (Docker) or edge (Cloudflare Workers). |
-| [worlds-client-ts](https://github.com/wazootech/worlds-client-ts) | TypeScript client for the Worlds data-plane API, generated from the Worlds API OpenAPI document |
+| [worlds-client-ts](https://github.com/wazootech-archive/worlds-client-ts) | TypeScript client for the Worlds data-plane API, generated from the Worlds API OpenAPI document |
 | [worlds-cloudflare](https://github.com/wazootech/worlds-cloudflare) | D1-based durable backend for RDF/JS Store and @wazootech/worlds-sdk (Cloudflare Workers) |
 | [worlds-indexeddb](https://github.com/wazootech/worlds-indexeddb) | IndexedDB storage for Worlds and RDF/JS quad store and SDK factory, browser-native |
 | [worlds-kit](https://github.com/wazootech/worlds-kit) | RDF-native React composition framework for Worlds |
@@ -71,9 +71,9 @@ Frozen. Linked for history, not for use.
 
 | Repository | What it is |
 | --- | --- |
-| [brand](https://github.com/wazootech/brand) | 🪐 Wazoo brand assets, guidelines, and identity documentation |
-| [computer-agent](https://github.com/wazootech/computer-agent) | Archived. Superseded by wazootech/computer-eve (runtime) and wazootech/computer (persona). |
-| [computer-eve](https://github.com/wazootech/computer-eve) | _(no description)_ |
-| [sparql-peggy](https://github.com/wazootech/sparql-peggy) | De-risk probe for sparql-engine#126: Peggy 5.x SPARQL grammar port + W3C conformance delta (0 grammar-level regressions). Research archive, not the active migration. |
-| [wazoo-anatomy](https://github.com/wazootech/wazoo-anatomy) | Anatomy figures explaining how Wazoo projects work — an illustrated gallery. |
-| [wazoo-frontiermemory](https://github.com/wazootech/wazoo-frontiermemory) | Wazoo memory agent for the FrontierMemory benchmark (letta-ai/frontiermemory): claim-graph memory generation |
+| [brand](https://github.com/wazootech-archive/brand) | 🪐 Wazoo brand assets, guidelines, and identity documentation |
+| [computer-agent](https://github.com/wazootech-archive/computer-agent) | Archived. Superseded by wazootech/computer-eve (runtime) and wazootech/computer (persona). |
+| [computer-eve](https://github.com/wazootech-archive/computer-eve) | _(no description)_ |
+| [sparql-peggy](https://github.com/wazootech-archive/sparql-peggy) | De-risk probe for sparql-engine#126: Peggy 5.x SPARQL grammar port + W3C conformance delta (0 grammar-level regressions). Research archive, not the active migration. |
+| [wazoo-anatomy](https://github.com/wazootech-archive/wazoo-anatomy) | Anatomy figures explaining how Wazoo projects work — an illustrated gallery. |
+| [wazoo-frontiermemory](https://github.com/wazootech-archive/wazoo-frontiermemory) | Wazoo memory agent for the FrontierMemory benchmark (letta-ai/frontiermemory): claim-graph memory generation |
