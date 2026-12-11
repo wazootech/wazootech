@@ -76,16 +76,14 @@ release can't change your page.
 
 | Package | Registry | Latest | Repository |
 | --- | --- | --- | --- |
-| `@wazootech/worlds-sdk` | npm | 0.11.6 | [worlds-sdk-ts](https://github.com/wazootech/worlds-sdk-ts) |
-| `@wazootech/worlds-libsql` | npm | 0.7.5 | [worlds-libsql](https://github.com/wazootech/worlds-libsql) |
-| `@wazootech/worlds-sqlite` | npm | 0.8.5 | [worlds-sqlite](https://github.com/wazootech/worlds-sqlite) |
-| `@wazootech/worlds-postgres` | npm | 0.4.4 | [worlds-postgres](https://github.com/wazootech/worlds-postgres) |
-| `@wazootech/worlds-cloudflare` | npm | 0.15.9 | [worlds-cloudflare](https://github.com/wazootech/worlds-cloudflare) |
-| `@wazootech/worlds-indexeddb` | npm | 0.3.5 | [worlds-indexeddb](https://github.com/wazootech/worlds-indexeddb) |
-| `@wazootech/sparql-engine` | npm | 0.5.12 | [sparql-engine](https://github.com/wazootech/sparql-engine) |
-| `@wazootech/client` | npm | 0.7.2 | [wazoo-client-ts](https://github.com/wazootech-archive/wazoo-client-ts) |
-| `@wazootech/worlds-client` | npm | 0.8.4 | [worlds-client-ts](https://github.com/wazootech-archive/worlds-client-ts) |
-| `@wazootech/tools` | npm | 0.2.2 | [wazoo-tools](https://github.com/wazootech/wazoo-tools) |
+| `@wazootech/worlds-sdk` | npm | 0.11.10 | [worlds-sdk-ts](https://github.com/wazootech/worlds-sdk-ts) |
+| `@wazootech/worlds-libsql` | npm | 0.7.7 | [worlds-libsql](https://github.com/wazootech/worlds-libsql) |
+| `@wazootech/worlds-sqlite` | npm | 0.8.7 | [worlds-sqlite](https://github.com/wazootech/worlds-sqlite) |
+| `@wazootech/worlds-postgres` | npm | 0.4.6 | [worlds-postgres](https://github.com/wazootech/worlds-postgres) |
+| `@wazootech/worlds-cloudflare` | npm | 0.15.17 | [worlds-cloudflare](https://github.com/wazootech/worlds-cloudflare) |
+| `@wazootech/worlds-indexeddb` | npm | 0.3.7 | [worlds-indexeddb](https://github.com/wazootech/worlds-indexeddb) |
+| `@wazootech/sparql-engine` | npm | 0.5.16 | [sparql-engine](https://github.com/wazootech/sparql-engine) |
+| `@wazootech/tools` | npm | 0.2.4 | [wazoo-tools](https://github.com/wazootech/wazoo-tools) |
 
 <!-- /versions-table -->
 

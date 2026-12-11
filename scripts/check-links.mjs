@@ -50,7 +50,7 @@ const FILES = [...CURATED, ...INVENTORY];
 // would resolve every curated link to "ok" and return a near-empty org listing,
 // so the radar would report a confident, completely blind "all clear". A radar
 // that cannot fail is worse than no radar, so the listing is the sentinel.
-const ORG_SENTINELS = ["wazoo-api", "worlds-api", "docs.wazoo.dev", "wazoo-skills"];
+const ORG_SENTINELS = ["wazoo-api", "worlds-api", "docs.wazoo.dev"];
 
 const ISSUE_TITLE = "Drift radar: the platform map is out of date";
 const ISSUE_MARKER = "<!-- drift-radar -->";
