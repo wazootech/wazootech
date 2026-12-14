@@ -123,22 +123,7 @@ npm install @wazootech/tools @wazootech/worlds-sdk @wazootech/sparql-engine ai z
 | Capability                             | Package            | Repository                                                |
 | -------------------------------------- | ------------------ | --------------------------------------------------------- |
 | AI SDK tools over Worlds graphs        | `@wazootech/tools` | [wazoo-tools](https://github.com/wazootech/wazoo-tools)   |
-| Prebuilt agent skills for the platform | via `npx`          | [wazoo-skills](https://github.com/wazootech-archive/wazoo-skills) |
 | SPARQL from the command line           | not published      | [wazoo-cli](https://github.com/wazootech/wazoo-cli)       |
-
-To install the packaged agent skills into a harness:
-
-```sh
-npx skills add wazootech/wazoo-skills
-```
-
-The default flow ends in an interactive scope prompt. In CI, cron jobs, or an
-agent harness with no TTY, that prompt never resolves and the command stalls.
-Pass the flags explicitly to skip it:
-
-```sh
-npx skills add -y -a '*' wazootech/wazoo-skills
-```
 
 [wazoo-cli](https://github.com/wazootech/wazoo-cli) is the verifiable route into
 a graph — SHACL validation and SPARQL querying from a terminal, which makes it
