@@ -32,7 +32,7 @@ No cloning. The platform runs as a service.
 | Worlds API (data plane)          | [data.wazoo.dev](https://data.wazoo.dev)                      |
 | Documentation                    | [docs.wazoo.dev](https://github.com/wazootech/docs.wazoo.dev) |
 
-The hosted platform is in **private beta** — accounts are invited. Start with the
+The hosted platform is in **alpha** — accounts are invited. Start with the
 [onboarding guide](https://github.com/wazootech/docs.wazoo.dev) in
 docs.wazoo.dev, which covers requesting access, signing in, and creating your
 first world.
