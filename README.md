@@ -87,7 +87,7 @@ The rules that keep this repository minimal are in [AGENTS.md](AGENTS.md).
 
 ## Status
 
-The hosted platform is in private beta, and runs on Cloudflare Workers with D1.
+The hosted platform is in alpha, and runs on Cloudflare Workers with D1.
 Each storage adapter ships its own SDK factory, and several have open features —
 see [docs.wazoo.dev](https://github.com/wazootech/docs.wazoo.dev) and each
 repository's README for what is usable today.
