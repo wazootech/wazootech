@@ -49,6 +49,11 @@ node scripts/generate.mjs --check # fail if either is out of date (used by CI)
 
 The generator reads the organization's repository list through the `gh` CLI. It
 requires `gh auth status` to be logged in with read access to the organization.
+Versions come from npm. The hand-kept lists live in `scripts/packages.mjs`.
+
+[`.github/workflows/regenerate.yml`](.github/workflows/regenerate.yml) runs the
+generator daily and opens or updates a pull request from `map/regenerate` when
+anything but the timestamps changed, so versions do not wait on a person.
 
 ## The upkeep workflow is not optional
 
@@ -112,8 +117,9 @@ Only `README.md`'s platform table is curated, and it stays small on purpose.
 1. The repository must be public, not archived, and part of the platform — not a
    tool, template, or experiment that happens to be public.
 2. Add one row: link, one line, what it is. No summary of its internals.
-3. If it is a published package, add it to the `INSTALL.md` table with its
-   registry and version.
+3. Add it to `TIER1` in `scripts/packages.mjs`. If it publishes a package,
+   add it to `PACKAGES` (or `LIBRARIES` for a client inside another
+   repository), and to `INSTALL_PACKAGES` if `INSTALL.md` should list it.
 4. `node scripts/generate.mjs` — the inventory picks it up automatically.
 
 The generator cannot decide what is "platform". A human adds the row; the

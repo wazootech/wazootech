@@ -1,0 +1,57 @@
+# Keeps REPOS.md, VERSION.md and INSTALL.md's version table current.
+#
+# Daily, it runs the generator. If anything but the generated-at timestamps
+# changed, it force-pushes the result to the map/regenerate branch and opens a
+# pull request, or updates the open one. A person (or agent) still merges it.
+#
+# The automatic GITHUB_TOKEN is enough (see links.yml). Pull requests it opens
+# do not trigger other workflows, so the PR shows no checks; the diff is
+# generated Markdown only.
+
+name: Regenerate map
+
+on:
+  schedule:
+    # Daily, 05:41 UTC: off the top of the hour, before Monday's upkeep run.
+    - cron: "41 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: map-regenerate
+  cancel-in-progress: false
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: map/regenerate
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run the generator
+        run: node scripts/generate.mjs
+
+      - name: Open or update the pull request
+        run: |
+          ignore='^<!-- generated-at:'
+          if git diff -I "$ignore" --quiet; then
+            echo "Generated files are current."; exit 0
+          fi
+          if git fetch -q origin "$BRANCH" 2>/dev/null \
+            && git diff -I "$ignore" --quiet FETCH_HEAD; then
+            echo "The open pull request already has this output."; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git commit -qam "chore: regenerate the map"
+          git push -f origin "$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --head "$BRANCH" --title "chore: regenerate the map" \
+              --body "Daily run of \`node scripts/generate.mjs\` by [regenerate.yml](${{ github.server_url }}/${{ github.repository }}/blob/main/.github/workflows/regenerate.yml). Generated files only."
+          fi
