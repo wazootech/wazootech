@@ -40,7 +40,7 @@ The curated view of the platform — the ones worth reading first — is the tab
 | [wazoo-console](https://github.com/wazootech/wazoo-console) | Wazoo Console for managing world models. |
 | [wazoo-diagrams](https://github.com/wazootech/wazoo-diagrams) | Hand-inked, interactive Colorfigures diagrams explaining how Wazoo works — an illustrated gallery. |
 | [wazoo-hermes](https://github.com/wazootech/wazoo-hermes) | Wazoo memory provider for Hermes Agent: typed RDF memories, hybrid search, SPARQL |
-| [wazoo-tools](https://github.com/wazootech/wazoo-tools) | AI SDK tools and integration for Wazoo and Worlds knowledge graphs. |
+| [wazoo-tools](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/tools) | AI SDK tools and integration for Wazoo and Worlds knowledge graphs. |
 | [wazoo-voice-agent](https://github.com/wazootech/wazoo-voice-agent) | Voice agent demo: streaming STT, Worlds recall, streaming TTS |
 | [wazoo.dev](https://github.com/wazootech/wazoo.dev) | 🔮 Wazoo's official company website. |
 | [wazoobench](https://github.com/wazootech/wazoobench) | Wazoo's owned memory-lift benchmark: held-out tasks with deterministic verifiers, pass@1 with vs without memory, born from the FrontierMemory corpus lineage |
@@ -52,13 +52,13 @@ The curated view of the platform — the ones worth reading first — is the tab
 | [workspace](https://github.com/wazootech/workspace) | Canonical launchpoint for local Wazoo development. |
 | [workspace-cli](https://github.com/wazootech/workspace-cli) | Reusable multi-repo workspace CLI (check, sync, update, worktrees, env sync). Deno, git-native worktree discovery. |
 | [worlds-api](https://github.com/wazootech/worlds-api) | Worlds Platform - HTTP API for knowledge graphs. Import, export, search, SPARQL. Deployable standalone (Docker) or edge (Cloudflare Workers). |
-| [worlds-cloudflare](https://github.com/wazootech/worlds-cloudflare) | D1-based durable backend for RDF/JS Store and @wazootech/worlds-sdk (Cloudflare Workers) |
-| [worlds-indexeddb](https://github.com/wazootech/worlds-indexeddb) | IndexedDB storage for Worlds and RDF/JS quad store and SDK factory, browser-native |
+| [worlds-cloudflare](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/cloudflare) | D1-based durable backend for RDF/JS Store and @wazootech/worlds-sdk (Cloudflare Workers) |
+| [worlds-indexeddb](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/indexeddb) | IndexedDB storage for Worlds and RDF/JS quad store and SDK factory, browser-native |
 | [worlds-kit](https://github.com/wazootech/worlds-kit) | RDF-native React composition framework for Worlds |
-| [worlds-libsql](https://github.com/wazootech/worlds-libsql) | LibSQL/Turso durable backend for RDF/JS Store and @wazootech/worlds-sdk (hybrid FTS5 + vector search, SPARQL) |
-| [worlds-postgres](https://github.com/wazootech/worlds-postgres) | PostgreSQL quad store and search index for Worlds |
+| [worlds-libsql](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/libsql) | LibSQL/Turso durable backend for RDF/JS Store and @wazootech/worlds-sdk (hybrid FTS5 + vector search, SPARQL) |
+| [worlds-postgres](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/postgres) | PostgreSQL quad store and search index for Worlds |
 | [worlds-sdk-ts](https://github.com/wazootech/worlds-sdk-ts) | 🔵 Worlds is the infrastructure layer for knowledge. |
-| [worlds-sqlite](https://github.com/wazootech/worlds-sqlite) | node:sqlite durable backend for RDF/JS Store and @wazootech/worlds-sdk |
+| [worlds-sqlite](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/sqlite) | node:sqlite durable backend for RDF/JS Store and @wazootech/worlds-sdk |
 | [wstack](https://github.com/wazootech/wstack) | The skills we use to build Wazoo, installed with npx skills add wazootech/wstack |
 | [wtop](https://github.com/wazootech/wtop) | top for your coding agents: see running and background sessions from the terminal or a local web view |
 
