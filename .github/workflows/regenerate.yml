@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Run the generator
-        run: node scripts/generate.mjs
+        run: node scripts/generate.ts
 
       - name: Open or update the pull request
         run: |
@@ -53,5 +53,5 @@ jobs:
           git push -f origin "$BRANCH"
           if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
             gh pr create --head "$BRANCH" --title "chore: regenerate the map" \
-              --body "Daily run of \`node scripts/generate.mjs\` by [regenerate.yml](${{ github.server_url }}/${{ github.repository }}/blob/main/.github/workflows/regenerate.yml). Generated files only."
+              --body "Daily run of \`node scripts/generate.ts\` by [regenerate.yml](${{ github.server_url }}/${{ github.repository }}/blob/main/.github/workflows/regenerate.yml). Generated files only."
           fi

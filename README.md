@@ -76,8 +76,8 @@ A map that nobody maintains is worse than no map, so upkeep here is a scheduled
 job rather than a habit:
 
 - [REPOS.md](REPOS.md) and [VERSION.md](VERSION.md) are **generated** by
-  [`scripts/generate.mjs`](scripts/generate.mjs). Never hand-edit them.
-- [`scripts/check-links.mjs`](scripts/check-links.mjs) resolves every link in
+  [`scripts/generate.ts`](scripts/generate.ts). Never hand-edit them.
+- [`scripts/check-links.ts`](scripts/check-links.ts) resolves every link in
   this repository weekly, classifies what moved, went archived, or 404'd, and
   files the diff as a single open issue.
 - If you see a drift issue, that is your reminder. You do not need to remember

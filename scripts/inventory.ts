@@ -1,21 +1,28 @@
-// Renders REPOS.md, the public inventory, for scripts/generate.mjs.
+// Renders REPOS.md, the public inventory, for scripts/generate.ts.
 
-import { MOVED, movedTo } from "./packages.mjs";
-import { BANNER } from "./versions.mjs";
+import { MOVED, movedTo, type Repo } from "./packages.ts";
+import { BANNER } from "./versions.ts";
 
 const OWNER = "wazootech";
 
-const cell = (value) => String(value ?? "").replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
+/** Entry is one inventory row, from a repository or from a package that moved into one. */
+interface Entry {
+  name: string;
+  archived: boolean;
+  row: string;
+}
+
+const cell = (value: unknown): string => String(value ?? "").replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
 
 /** renderRepos renders REPOS.md from the organization listing, public repositories only. */
-export function renderRepos(repos) {
+export function renderRepos(repos: readonly Repo[]): string {
   const publicRepos = repos.filter((r) => !r.private);
   const byName = new Map(repos.map((r) => [r.name, r]));
 
   // Former repositories that moved into another repository stay listed under
   // their old names, linked to their new directory and following the state of
   // the repository that holds them. They are not counted as repositories.
-  const entries = publicRepos.map((r) => ({
+  const entries: Entry[] = publicRepos.map((r) => ({
     name: r.name,
     archived: r.archived,
     row: `| [${r.name}](https://github.com/${OWNER}/${r.name}) | ${
@@ -36,13 +43,13 @@ export function renderRepos(repos) {
       } |`,
     });
   }
-  const byEntryName = (a, b) => a.name.localeCompare(b.name);
+  const byEntryName = (a: Entry, b: Entry): number => a.name.localeCompare(b.name);
   const current = entries.filter((e) => !e.archived).sort(byEntryName);
   const archived = entries.filter((e) => e.archived).sort(byEntryName);
   const currentRepos = publicRepos.filter((r) => !r.archived).length;
   const archivedRepos = publicRepos.filter((r) => r.archived).length;
 
-  const table = (rows) =>
+  const table = (rows: readonly Entry[]): string =>
     ["| Repository | What it is |", "| --- | --- |", ...rows.map((e) => e.row)].join("\n");
 
   const movedNote =

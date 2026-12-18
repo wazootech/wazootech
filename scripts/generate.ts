@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Generates REPOS.md and VERSION.md. Never hand-edit the output.
 //
-//   node scripts/generate.mjs           rewrite both files
-//   node scripts/generate.mjs --check   exit 0 either way; drift is a tracked
+//   node scripts/generate.ts           rewrite both files
+//   node scripts/generate.ts --check   exit 0 either way; drift is a tracked
 //                                       state (the drift issue owns it), and
 //                                       a nonzero exit means THIS RADAR broke
 //
@@ -22,8 +22,9 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { renderRepos } from "./inventory.mjs";
-import { INSTALL_BEGIN, INSTALL_END, renderInstallTable, renderVersion } from "./versions.mjs";
+import { renderRepos } from "./inventory.ts";
+import type { Repo } from "./packages.ts";
+import { INSTALL_BEGIN, INSTALL_END, renderInstallTable, renderVersion } from "./versions.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OWNER = "wazootech";
@@ -32,7 +33,7 @@ const TIMESTAMP = /^<!-- generated-at: .*-->$/m;
 // itself is truncated, not that the organization lost repositories.
 const ORG_SENTINELS = ["wazoo-api", "worlds-api", "docs.wazoo.dev"];
 
-function gh(args) {
+function gh(args: string[]): string {
   try {
     return execFileSync("gh", args, {
       encoding: "utf8",
@@ -40,25 +41,29 @@ function gh(args) {
       maxBuffer: 64 * 1024 * 1024,
     });
   } catch (error) {
-    throw new Error(
-      `gh ${args.join(" ")} failed: ${error.stderr?.toString().trim() || error.message}`,
-    );
+    throw new Error(`gh ${args.join(" ")} failed: ${describeError(error)}`);
   }
 }
 
-function ghJson(args) {
+/** describeError prefers a failed command's stderr, then its message. */
+function describeError(error: unknown): string {
+  const e = error as { stderr?: unknown; message?: unknown } | null;
+  return e?.stderr?.toString().trim() || String(e?.message ?? error);
+}
+
+function ghJson(args: string[]): unknown {
   return JSON.parse(gh(args));
 }
 
-async function listRepos() {
-  const all = [];
+async function listRepos(): Promise<Repo[]> {
+  const all: Repo[] = [];
   for (let page = 1; ; page++) {
     const batch = ghJson([
       "api",
       `orgs/${OWNER}/repos?per_page=100&page=${page}&type=all`,
     ]);
     if (!Array.isArray(batch) || batch.length === 0) break;
-    all.push(...batch);
+    all.push(...(batch as Repo[]));
     if (batch.length < 100) break;
   }
   return all;
@@ -74,7 +79,7 @@ async function listRepos() {
  * little else. So the listing itself is the sentinel: if repositories the
  * curated map depends on are absent from it, the list is truncated.
  */
-function requireCompleteOrgListing(repos) {
+function requireCompleteOrgListing(repos: readonly Repo[]): void {
   const names = new Set(repos.map((r) => r.name));
   const absent = ORG_SENTINELS.filter((n) => !names.has(n));
   if (absent.length === 0) return;
@@ -96,7 +101,7 @@ function requireCompleteOrgListing(repos) {
  * Replace (or seed) the generated region in INSTALL.md. Everything outside
  * the markers is handwritten and untouched.
  */
-function applyInstallTable(content, table) {
+function applyInstallTable(content: string, table: string): string {
   const begin = content.indexOf(INSTALL_BEGIN);
   const end = content.indexOf(INSTALL_END);
   if (begin !== -1 && end !== -1) {
@@ -126,7 +131,7 @@ async function main() {
     throw new Error("INSTALL.md not found");
   }
   const installTable = await renderInstallTable(repos);
-  const outputs = [
+  const outputs: [string, string][] = [
     ["REPOS.md", renderRepos(repos)],
     ["VERSION.md", await renderVersion(repos)],
     ["INSTALL.md", applyInstallTable(installContent, installTable)],
@@ -148,20 +153,20 @@ async function main() {
     }
     // The timestamp is the only intentionally volatile line.
     if (existing.replace(TIMESTAMP, "") !== content.replace(TIMESTAMP, "")) {
-      console.error(`stale: ${name} — run: node scripts/generate.mjs`);
+      console.error(`stale: ${name} — run: node scripts/generate.ts`);
       stale++;
     }
   }
 
   if (check) {
     if (stale > 0) {
-      // Drift is a tracked state, not a failure: check-links.mjs --file-issue
+      // Drift is a tracked state, not a failure: check-links.ts --file-issue
       // delivers the signal to the drift issue, so exiting nonzero here would
       // paint every drift Monday red and bury the run where the radar actually
       // breaks. An exit code should mean "this tool is broken", not "the world
       // changed in a way the tool exists to report".
       console.error(
-        `\nDRIFT: ${stale} generated file(s) out of date — tracked by the drift issue; run: node scripts/generate.mjs`,
+        `\nDRIFT: ${stale} generated file(s) out of date — tracked by the drift issue; run: node scripts/generate.ts`,
       );
       process.exit(0);
     }
@@ -169,7 +174,7 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error(error.message);
+main().catch((error: unknown) => {
+  console.error(error instanceof Error ? error.message : String(error));
   process.exit(1);
 });

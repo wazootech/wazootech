@@ -43,13 +43,17 @@ hand-edited generated file is reverted by the next run, and the diff hides the
 real change.
 
 ```sh
-node scripts/generate.mjs        # rewrite REPOS.md and VERSION.md
-node scripts/generate.mjs --check # fail if either is out of date (used by CI)
+node scripts/generate.ts        # rewrite REPOS.md and VERSION.md
+node scripts/generate.ts --check # fail if either is out of date (used by CI)
 ```
 
 The generator reads the organization's repository list through the `gh` CLI. It
 requires `gh auth status` to be logged in with read access to the organization.
-Versions come from npm. The hand-kept lists live in `scripts/packages.mjs`.
+Versions come from npm. The hand-kept lists live in `scripts/packages.ts`.
+
+The scripts are TypeScript and run directly with `node`, using its built-in
+type stripping. That needs Node 22.18 or later (Node 24 on the current
+`ubuntu-latest` runner). There is no build step and no dependency to install.
 
 [`.github/workflows/regenerate.yml`](.github/workflows/regenerate.yml) runs the
 generator daily and opens or updates a pull request from `map/regenerate` when
@@ -58,8 +62,8 @@ anything but the timestamps changed, so versions do not wait on a person.
 ## The upkeep workflow is not optional
 
 ```sh
-node scripts/check-links.mjs              # report drift
-node scripts/check-links.mjs --file-issue # report, and open/update the drift issue
+node scripts/check-links.ts              # report drift
+node scripts/check-links.ts --file-issue # report, and open/update the drift issue
 ```
 
 Run weekly by [`.github/workflows/links.yml`](.github/workflows/links.yml). It
@@ -95,7 +99,7 @@ was wrong, and it is the kind of wrong that hides: the requirement was
 documented as a hard gate, so the upkeep job looked blocked when it was not.
 
 What the token genuinely cannot do is see *private* repositories, which is why
-`generate.mjs` does not report how many of them exist. That count used to be in
+`generate.ts` does not report how many of them exist. That count used to be in
 `REPOS.md`, and it made the workflow's output differ from a maintainer's, so
 `--check` reported drift on every push. The number was not reproducible and not
 worth publishing.
@@ -117,10 +121,10 @@ Only `README.md`'s platform table is curated, and it stays small on purpose.
 1. The repository must be public, not archived, and part of the platform — not a
    tool, template, or experiment that happens to be public.
 2. Add one row: link, one line, what it is. No summary of its internals.
-3. Add it to `TIER1` in `scripts/packages.mjs`. If it publishes a package,
+3. Add it to `TIER1` in `scripts/packages.ts`. If it publishes a package,
    add it to `PACKAGES` (or `LIBRARIES` for a client inside another
    repository), and to `INSTALL_PACKAGES` if `INSTALL.md` should list it.
-4. `node scripts/generate.mjs` — the inventory picks it up automatically.
+4. `node scripts/generate.ts` — the inventory picks it up automatically.
 
 The generator cannot decide what is "platform". A human adds the row; the
 generator only keeps the inventory honest.
@@ -145,8 +149,8 @@ Write the shortest thing that makes the map true.
 
 Family-wide rules live in the [wazootech workspace constitution](https://github.com/wazootech/workspace/blob/main/AGENTS.md#code-health-standards); this repo's specifics:
 
-- Before pushing, run `node scripts/generate.mjs --check` (the first step of the upkeep workflow).
+- Before pushing, run `node scripts/generate.ts --check` (the first step of the upkeep workflow).
 - `.github/workflows/secret-scan.yml` runs gitleaks on every PR and push to `main`.
 - Actions in `.github/workflows/` are pinned to commit SHAs. Renovate config lives at `.github/renovate.json` so the root file cap above is unchanged.
 - `.github/CODEOWNERS` assigns `* @EthanThatOneKid`.
-- `.github/workflows/code-health.yml` is warn-only: it flags long files and TODO/FIXME without an issue link in `scripts/*.mjs`, and never fails the build.
+- `.github/workflows/code-health.yml` is warn-only: it flags long files and TODO/FIXME without an issue link in `scripts/*.ts`, and never fails the build.

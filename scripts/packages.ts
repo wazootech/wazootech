@@ -1,12 +1,21 @@
 // The hand-kept lists behind VERSION.md and INSTALL.md. Edit these, then
-// run node scripts/generate.mjs.
+// run node scripts/generate.ts.
+
+/** Repo is the subset of a GitHub repository object the map scripts read. */
+export interface Repo {
+  name: string;
+  description: string | null;
+  private: boolean;
+  archived: boolean;
+  isEmpty?: boolean;
+}
 
 /**
  * TIER1 is the curated showcase in README.md. It is maintained BY HAND on
  * purpose: the generator must never decide what counts as "the platform".
  * Keep in sync with the platform table in README.md.
  */
-export const TIER1 = [
+export const TIER1: readonly string[] = [
   "wazoo-api",
   "worlds-api",
   "wazoo-console",
@@ -25,7 +34,7 @@ export const TIER1 = [
 ];
 
 /** PACKAGES maps a platform repository to the npm package published from its root. */
-export const PACKAGES = {
+export const PACKAGES: Readonly<Record<string, string>> = {
   "worlds-sdk-ts": "@wazootech/worlds-sdk",
   "worlds-kit": "@wazootech/worlds-kit",
   "sparql-engine": "@wazootech/sparql-engine",
@@ -38,6 +47,14 @@ export const PACKAGES = {
   "worlds-indexeddb": "@wazootech/worlds-indexeddb",
 };
 
+/** Moved is where a former repository lives now: a directory inside another repository. */
+export interface Moved {
+  repo: string;
+  path: string;
+  /** The former repository's description, kept for REPOS.md. */
+  description: string;
+}
+
 /**
  * MOVED lists platform parts that were repositories and now live as packages
  * inside another repository. The map keeps each one's former repository name as
@@ -46,7 +63,7 @@ export const PACKAGES = {
  * A listed name that is a repository in the organization again is treated as
  * that repository.
  */
-export const MOVED = {
+export const MOVED: Readonly<Record<string, Moved>> = {
   "wazoo-tools": {
     repo: "worlds-sdk-ts",
     path: "packages/tools",
@@ -83,9 +100,17 @@ export const MOVED = {
 };
 
 /** movedTo returns where a former repository lives now, or null if it is still one. */
-export function movedTo(name, repos) {
+export function movedTo(name: string, repos: readonly Repo[]): Moved | null {
   if (repos.some((r) => r.name === name)) return null;
   return MOVED[name] ?? null;
+}
+
+/** Library is a published package that is not a platform repository's root package. */
+export interface Library {
+  pkg: string;
+  repo: string;
+  /** The folder inside `repo`, or null when the package is the repository root. */
+  path: string | null;
 }
 
 /**
@@ -93,7 +118,7 @@ export function movedTo(name, repos) {
  * package: clients inside an API repository (`path` is their folder), and
  * libraries outside the showcase.
  */
-export const LIBRARIES = [
+export const LIBRARIES: readonly Library[] = [
   { pkg: "@wazootech/client", repo: "wazoo-api", path: "clients/typescript" },
   { pkg: "@wazootech/worlds-client", repo: "worlds-api", path: "clients/typescript" },
   { pkg: "@wazootech/reasoner", repo: "reasoner", path: null },
@@ -103,7 +128,7 @@ export const LIBRARIES = [
  * INSTALL_PACKAGES orders INSTALL.md's version table to match its prose:
  * SDK first, then the adapters, then the rest.
  */
-export const INSTALL_PACKAGES = [
+export const INSTALL_PACKAGES: readonly string[] = [
   "worlds-sdk-ts",
   "worlds-libsql",
   "worlds-sqlite",
