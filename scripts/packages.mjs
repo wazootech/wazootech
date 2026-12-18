@@ -39,6 +39,56 @@ export const PACKAGES = {
 };
 
 /**
+ * MOVED lists platform parts that were repositories and now live as packages
+ * inside another repository. The map keeps each one's former repository name as
+ * the link text and points it at the package directory, as #37 did by hand.
+ * `description` is the former repository's description, kept for REPOS.md.
+ * A listed name that is a repository in the organization again is treated as
+ * that repository.
+ */
+export const MOVED = {
+  "wazoo-tools": {
+    repo: "worlds-sdk-ts",
+    path: "packages/tools",
+    description: "AI SDK tools and integration for Wazoo and Worlds knowledge graphs.",
+  },
+  "worlds-libsql": {
+    repo: "worlds-sdk-ts",
+    path: "packages/libsql",
+    description:
+      "LibSQL/Turso durable backend for RDF/JS Store and @wazootech/worlds-sdk (hybrid FTS5 + vector search, SPARQL)",
+  },
+  "worlds-sqlite": {
+    repo: "worlds-sdk-ts",
+    path: "packages/sqlite",
+    description: "node:sqlite durable backend for RDF/JS Store and @wazootech/worlds-sdk",
+  },
+  "worlds-postgres": {
+    repo: "worlds-sdk-ts",
+    path: "packages/postgres",
+    description: "PostgreSQL quad store and search index for Worlds",
+  },
+  "worlds-cloudflare": {
+    repo: "worlds-sdk-ts",
+    path: "packages/cloudflare",
+    description:
+      "D1-based durable backend for RDF/JS Store and @wazootech/worlds-sdk (Cloudflare Workers)",
+  },
+  "worlds-indexeddb": {
+    repo: "worlds-sdk-ts",
+    path: "packages/indexeddb",
+    description:
+      "IndexedDB storage for Worlds and RDF/JS quad store and SDK factory, browser-native",
+  },
+};
+
+/** movedTo returns where a former repository lives now, or null if it is still one. */
+export function movedTo(name, repos) {
+  if (repos.some((r) => r.name === name)) return null;
+  return MOVED[name] ?? null;
+}
+
+/**
  * LIBRARIES are published packages that are not a platform repository's root
  * package: clients inside an API repository (`path` is their folder), and
  * libraries outside the showcase.

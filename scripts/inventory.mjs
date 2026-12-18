@@ -1,5 +1,6 @@
 // Renders REPOS.md, the public inventory, for scripts/generate.mjs.
 
+import { MOVED, movedTo } from "./packages.mjs";
 import { BANNER } from "./versions.mjs";
 
 const OWNER = "wazootech";
@@ -9,30 +10,55 @@ const cell = (value) => String(value ?? "").replace(/\|/g, "\\|").replace(/\s+/g
 /** renderRepos renders REPOS.md from the organization listing, public repositories only. */
 export function renderRepos(repos) {
   const publicRepos = repos.filter((r) => !r.private);
-  const current = publicRepos.filter((r) => !r.archived).sort((a, b) => a.name.localeCompare(b.name));
-  const archived = publicRepos.filter((r) => r.archived).sort((a, b) => a.name.localeCompare(b.name));
+  const byName = new Map(repos.map((r) => [r.name, r]));
+
+  // Former repositories that moved into another repository stay listed under
+  // their old names, linked to their new directory and following the state of
+  // the repository that holds them. They are not counted as repositories.
+  const entries = publicRepos.map((r) => ({
+    name: r.name,
+    archived: r.archived,
+    row: `| [${r.name}](https://github.com/${OWNER}/${r.name}) | ${
+      cell(r.description) || "_(no description)_"
+    } |`,
+  }));
+  let movedCount = 0;
+  for (const [name, moved] of Object.entries(MOVED)) {
+    if (!movedTo(name, repos)) continue;
+    const host = byName.get(moved.repo);
+    if (!host || host.private) continue;
+    movedCount++;
+    entries.push({
+      name,
+      archived: host.archived,
+      row: `| [${name}](https://github.com/${OWNER}/${moved.repo}/tree/main/${moved.path}) | ${
+        cell(moved.description) || "_(no description)_"
+      } |`,
+    });
+  }
+  const byEntryName = (a, b) => a.name.localeCompare(b.name);
+  const current = entries.filter((e) => !e.archived).sort(byEntryName);
+  const archived = entries.filter((e) => e.archived).sort(byEntryName);
+  const currentRepos = publicRepos.filter((r) => !r.archived).length;
+  const archivedRepos = publicRepos.filter((r) => r.archived).length;
 
   const table = (rows) =>
-    [
-      "| Repository | What it is |",
-      "| --- | --- |",
-      ...rows.map(
-        (r) =>
-          `| [${r.name}](https://github.com/${OWNER}/${r.name}) | ${
-            cell(r.description) || "_(no description)_"
-          } |`,
-      ),
-    ].join("\n");
+    ["| Repository | What it is |", "| --- | --- |", ...rows.map((e) => e.row)].join("\n");
+
+  const movedNote =
+    movedCount === 0
+      ? ""
+      : "\nRows that link into another repository are packages that moved there; they\nkeep their former repository names and are not counted above.\n";
 
   return `${BANNER}
 <!-- generated-at: ${new Date().toISOString()} -->
 
 # Repository inventory
 
-Every public repository in the \`${OWNER}\` organization: **${current.length} current**,
-**${archived.length} archived**. Generated from the organization, so it is never
+Every public repository in the \`${OWNER}\` organization: **${currentRepos} current**,
+**${archivedRepos} archived**. Generated from the organization, so it is never
 out of date by neglect.
-
+${movedNote}
 Private repositories are omitted — this is a public map.
 
 The count of them is deliberately absent. How many private repositories exist is
