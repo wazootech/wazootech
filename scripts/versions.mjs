@@ -1,7 +1,7 @@
 // Renders VERSION.md and INSTALL.md's version table for scripts/generate.mjs.
 // Versions come from the npm registry, so both files track what is installable.
 
-import { INSTALL_PACKAGES, LIBRARIES, PACKAGES, TIER1 } from "./packages.mjs";
+import { INSTALL_PACKAGES, LIBRARIES, PACKAGES, TIER1, movedTo } from "./packages.mjs";
 
 const MAP_VERSION = "0.1.0";
 
@@ -32,14 +32,28 @@ const repoLink = (name, path) =>
     ? `[${name}/${path}](https://github.com/wazootech/${name}/tree/main/${path})`
     : `[${name}](https://github.com/wazootech/${name})`;
 
+/**
+ * sourceOf resolves a platform name to the repository that holds it now: itself,
+ * or the repository and directory it moved into. `link` keeps the name as the
+ * link text either way.
+ */
+function sourceOf(name, repos) {
+  const moved = movedTo(name, repos);
+  const repo = repos.find((r) => r.name === (moved ? moved.repo : name));
+  const link = moved
+    ? `[${name}](https://github.com/wazootech/${moved.repo}/tree/main/${moved.path})`
+    : repoLink(name);
+  return { repo, link };
+}
+
 /** renderInstallTable renders the generated region of INSTALL.md, markers included. */
 export async function renderInstallTable(repos) {
-  const names = new Set(repos.map((r) => r.name));
   const rows = [];
   for (const name of INSTALL_PACKAGES) {
     const pkg = PACKAGES[name];
     const version = await packageVersion(pkg);
-    const repoCell = names.has(name) ? repoLink(name) : name;
+    const { repo, link } = sourceOf(name, repos);
+    const repoCell = repo ? link : name;
     rows.push(`| \`${pkg}\` | npm | ${version ?? "_unpublished_"} | ${repoCell} |`);
   }
   return [
@@ -54,10 +68,9 @@ export async function renderInstallTable(repos) {
 }
 
 async function platformRows(repos) {
-  const byName = new Map(repos.map((r) => [r.name, r]));
   const rows = [];
   for (const name of TIER1) {
-    const repo = byName.get(name);
+    const { repo, link } = sourceOf(name, repos);
     if (!repo) {
       rows.push(`| ${name} | **not found in the organization** | — | — |`);
       continue;
@@ -66,7 +79,7 @@ async function platformRows(repos) {
     const version = await packageVersion(pkg);
     const state = repo.archived ? "archived" : repo.isEmpty ? "empty" : "current";
     rows.push(
-      `| ${repoLink(name)} | ${state} | ${pkg ? `\`${pkg}\`` : "—"} | ${
+      `| ${link} | ${state} | ${pkg ? `\`${pkg}\`` : "—"} | ${
         version ?? (pkg ? "_unpublished_" : "—")
       } |`,
     );
