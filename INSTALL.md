@@ -77,13 +77,13 @@ release can't change your page.
 | Package | Registry | Latest | Repository |
 | --- | --- | --- | --- |
 | `@wazootech/worlds-sdk` | npm | 0.16.0 | [worlds-sdk-ts](https://github.com/wazootech/worlds-sdk-ts) |
-| `@wazootech/worlds-libsql` | npm | 0.16.0 | [worlds-libsql](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/libsql) |
-| `@wazootech/worlds-sqlite` | npm | 0.16.0 | [worlds-sqlite](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/sqlite) |
-| `@wazootech/worlds-postgres` | npm | 0.16.0 | [worlds-postgres](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/postgres) |
-| `@wazootech/worlds-cloudflare` | npm | 0.16.0 | [worlds-cloudflare](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/cloudflare) |
-| `@wazootech/worlds-indexeddb` | npm | 0.16.0 | [worlds-indexeddb](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/indexeddb) |
+| `@wazootech/worlds-libsql` | npm | 0.16.0 | worlds-libsql |
+| `@wazootech/worlds-sqlite` | npm | 0.16.0 | worlds-sqlite |
+| `@wazootech/worlds-postgres` | npm | 0.16.0 | worlds-postgres |
+| `@wazootech/worlds-cloudflare` | npm | 0.16.0 | worlds-cloudflare |
+| `@wazootech/worlds-indexeddb` | npm | 0.16.0 | worlds-indexeddb |
 | `@wazootech/sparql-engine` | npm | 0.5.19 | [sparql-engine](https://github.com/wazootech/sparql-engine) |
-| `@wazootech/tools` | npm | 0.16.0 | [wazoo-tools](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/tools) |
+| `@wazootech/tools` | npm | 0.16.0 | wazoo-tools |
 
 <!-- /versions-table -->
 
