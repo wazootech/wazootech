@@ -20,16 +20,16 @@ as a supported combination.
 | [wazoo-api](https://github.com/wazootech/wazoo-api) | current | — | — |
 | [worlds-api](https://github.com/wazootech/worlds-api) | current | — | — |
 | [wazoo-console](https://github.com/wazootech/wazoo-console) | current | — | — |
-| [worlds-sdk-ts](https://github.com/wazootech/worlds-sdk-ts) | current | `@wazootech/worlds-sdk` | 0.11.14 |
+| [worlds-sdk-ts](https://github.com/wazootech/worlds-sdk-ts) | current | `@wazootech/worlds-sdk` | 0.16.0 |
 | [worlds-kit](https://github.com/wazootech/worlds-kit) | current | `@wazootech/worlds-kit` | 0.1.2 |
 | [sparql-engine](https://github.com/wazootech/sparql-engine) | current | `@wazootech/sparql-engine` | 0.5.19 |
-| [wazoo-tools](https://github.com/wazootech/wazoo-tools) | current | `@wazootech/tools` | 0.2.5 |
+| [wazoo-tools](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/tools) | current | `@wazootech/tools` | 0.16.0 |
 | [wazoo-cli](https://github.com/wazootech/wazoo-cli) | current | `@wazootech/cli` | 0.1.1 |
-| [worlds-libsql](https://github.com/wazootech/worlds-libsql) | current | `@wazootech/worlds-libsql` | 0.7.7 |
-| [worlds-sqlite](https://github.com/wazootech/worlds-sqlite) | current | `@wazootech/worlds-sqlite` | 0.8.7 |
-| [worlds-postgres](https://github.com/wazootech/worlds-postgres) | current | `@wazootech/worlds-postgres` | 0.4.6 |
-| [worlds-cloudflare](https://github.com/wazootech/worlds-cloudflare) | current | `@wazootech/worlds-cloudflare` | 0.15.21 |
-| [worlds-indexeddb](https://github.com/wazootech/worlds-indexeddb) | current | `@wazootech/worlds-indexeddb` | 0.3.7 |
+| [worlds-libsql](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/libsql) | current | `@wazootech/worlds-libsql` | 0.16.0 |
+| [worlds-sqlite](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/sqlite) | current | `@wazootech/worlds-sqlite` | 0.16.0 |
+| [worlds-postgres](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/postgres) | current | `@wazootech/worlds-postgres` | 0.16.0 |
+| [worlds-cloudflare](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/cloudflare) | current | `@wazootech/worlds-cloudflare` | 0.16.0 |
+| [worlds-indexeddb](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/indexeddb) | current | `@wazootech/worlds-indexeddb` | 0.16.0 |
 | [docs.wazoo.dev](https://github.com/wazootech/docs.wazoo.dev) | current | — | — |
 | [wazoo.dev](https://github.com/wazootech/wazoo.dev) | current | — | — |
 

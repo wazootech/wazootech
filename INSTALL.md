@@ -76,14 +76,14 @@ release can't change your page.
 
 | Package | Registry | Latest | Repository |
 | --- | --- | --- | --- |
-| `@wazootech/worlds-sdk` | npm | 0.11.14 | [worlds-sdk-ts](https://github.com/wazootech/worlds-sdk-ts) |
-| `@wazootech/worlds-libsql` | npm | 0.7.7 | [worlds-libsql](https://github.com/wazootech/worlds-libsql) |
-| `@wazootech/worlds-sqlite` | npm | 0.8.7 | [worlds-sqlite](https://github.com/wazootech/worlds-sqlite) |
-| `@wazootech/worlds-postgres` | npm | 0.4.6 | [worlds-postgres](https://github.com/wazootech/worlds-postgres) |
-| `@wazootech/worlds-cloudflare` | npm | 0.15.21 | [worlds-cloudflare](https://github.com/wazootech/worlds-cloudflare) |
-| `@wazootech/worlds-indexeddb` | npm | 0.3.7 | [worlds-indexeddb](https://github.com/wazootech/worlds-indexeddb) |
+| `@wazootech/worlds-sdk` | npm | 0.16.0 | [worlds-sdk-ts](https://github.com/wazootech/worlds-sdk-ts) |
+| `@wazootech/worlds-libsql` | npm | 0.16.0 | [worlds-libsql](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/libsql) |
+| `@wazootech/worlds-sqlite` | npm | 0.16.0 | [worlds-sqlite](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/sqlite) |
+| `@wazootech/worlds-postgres` | npm | 0.16.0 | [worlds-postgres](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/postgres) |
+| `@wazootech/worlds-cloudflare` | npm | 0.16.0 | [worlds-cloudflare](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/cloudflare) |
+| `@wazootech/worlds-indexeddb` | npm | 0.16.0 | [worlds-indexeddb](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/indexeddb) |
 | `@wazootech/sparql-engine` | npm | 0.5.19 | [sparql-engine](https://github.com/wazootech/sparql-engine) |
-| `@wazootech/tools` | npm | 0.2.5 | [wazoo-tools](https://github.com/wazootech/wazoo-tools) |
+| `@wazootech/tools` | npm | 0.16.0 | [wazoo-tools](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/tools) |
 
 <!-- /versions-table -->
 
@@ -122,7 +122,7 @@ npm install @wazootech/tools @wazootech/worlds-sdk @wazootech/sparql-engine ai z
 
 | Capability                             | Package            | Repository                                                |
 | -------------------------------------- | ------------------ | --------------------------------------------------------- |
-| AI SDK tools over Worlds graphs        | `@wazootech/tools` | [wazoo-tools](https://github.com/wazootech/wazoo-tools)   |
+| AI SDK tools over Worlds graphs        | `@wazootech/tools` | [wazoo-tools](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/tools)   |
 | SPARQL from the command line           | not published      | [wazoo-cli](https://github.com/wazootech/wazoo-cli)       |
 
 [wazoo-cli](https://github.com/wazootech/wazoo-cli) is the verifiable route into
