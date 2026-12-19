@@ -2,8 +2,8 @@
 // The drift radar. Resolves every wazootech link in this repository and reports
 // what moved, went archived, or stopped existing.
 //
-//   node scripts/check-links.mjs              report only
-//   node scripts/check-links.mjs --file-issue report, and open/update one tracking issue
+//   node scripts/check-links.ts              report only
+//   node scripts/check-links.ts --file-issue report, and open/update one tracking issue
 //
 // Exit codes:  0 = clean, or drift that was successfully filed to the issue
 //              1 = drift found (report mode only) or crashed
@@ -22,6 +22,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import type { Repo } from "./packages.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OWNER = "wazootech";
@@ -55,7 +56,11 @@ const ORG_SENTINELS = ["wazoo-api", "worlds-api", "docs.wazoo.dev"];
 const ISSUE_TITLE = "Drift radar: the platform map is out of date";
 const ISSUE_MARKER = "<!-- drift-radar -->";
 
-function gh(args, { allowFail = false } = {}) {
+interface GhOptions {
+  allowFail?: boolean;
+}
+
+function gh(args: string[], { allowFail = false }: GhOptions = {}): string | null {
   try {
     // stderr is piped, never inherited: a 404 that we deliberately tolerate must
     // not print "gh: Not Found" and read like a failure in the workflow log.
@@ -66,43 +71,65 @@ function gh(args, { allowFail = false } = {}) {
     }).trim();
   } catch (error) {
     if (allowFail) return null;
-    throw new Error(`gh ${args.join(" ")} failed: ${error.stderr?.toString().trim() || error.message}`);
+    const e = error as { stderr?: unknown; message?: unknown } | null;
+    throw new Error(
+      `gh ${args.join(" ")} failed: ${e?.stderr?.toString().trim() || String(e?.message ?? error)}`,
+    );
   }
 }
 
-function repoState(name) {
+type LinkState = "ok" | "archived" | "renamed" | "missing";
+
+interface RepoState {
+  name: string;
+  state: LinkState;
+  detail?: string;
+  archived?: boolean;
+}
+
+function repoState(name: string): RepoState {
   const raw = gh(["api", `repos/${OWNER}/${name}`], { allowFail: true });
   if (raw === null) return { name, state: "missing" };
-  const repo = JSON.parse(raw);
+  const repo = JSON.parse(raw) as { full_name: string; archived: boolean };
   if (repo.full_name !== `${OWNER}/${name}`)
     return { name, state: "renamed", detail: repo.full_name, archived: repo.archived };
   if (repo.archived) return { name, state: "archived" };
   return { name, state: "ok" };
 }
 
-function listOrgRepos() {
-  const all = [];
+function listOrgRepos(): Repo[] | null {
+  const all: Repo[] = [];
   for (let page = 1; ; page++) {
     const raw = gh(["api", `orgs/${OWNER}/repos?per_page=100&page=${page}&type=all`], {
       allowFail: true,
     });
     if (raw === null) return null;
-    let batch;
+    let batch: unknown;
     try {
       batch = JSON.parse(raw);
     } catch {
       return null;
     }
     if (!Array.isArray(batch) || batch.length === 0) break;
-    all.push(...batch);
+    all.push(...(batch as Repo[]));
     if (batch.length < 100) break;
   }
   return all;
 }
 
-function linkedRepos() {
-  /** @type {Map<string, {name: string, strict: boolean, files: Set<string>}>} */
-  const found = new Map();
+interface LinkedRepo {
+  name: string;
+  strict: boolean;
+  files: Set<string>;
+}
+
+interface CheckedRepo extends RepoState {
+  strict: boolean;
+  files: string[];
+}
+
+function linkedRepos(): LinkedRepo[] {
+  const found = new Map<string, LinkedRepo>();
   for (const file of FILES) {
     let text;
     try {
@@ -124,10 +151,10 @@ function linkedRepos() {
   return [...found.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
 
-const isDrift = ({ state, strict }) =>
+const isDrift = ({ state, strict }: CheckedRepo): boolean =>
   state === "missing" || state === "renamed" || (strict && state === "archived");
 
-function report(states, unlisted) {
+function report(states: readonly CheckedRepo[], unlisted: readonly string[]): string {
   const drift = states.filter(isDrift);
   const expectedArchived = states.filter((x) => x.state === "archived" && !x.strict);
 
@@ -160,7 +187,7 @@ function report(states, unlisted) {
       "",
       "Fix by editing the link, or by correcting the repository it points at. If a",
       "repository is archived, the fix is usually to drop it from the curated table in",
-      "`README.md` and let `scripts/generate.mjs` move it to the archived section.",
+      "`README.md` and let `scripts/generate.ts` move it to the archived section.",
     );
   }
 
@@ -169,7 +196,7 @@ function report(states, unlisted) {
       "",
       "## New in the organization",
       "",
-      ...unlisted.map((n) => `- \`${n}\` — not in the inventory. Run \`node scripts/generate.mjs\`.`),
+      ...unlisted.map((n) => `- \`${n}\` — not in the inventory. Run \`node scripts/generate.ts\`.`),
       "",
       "New repositories are not automatically part of the platform. Adding one to the",
       "curated table in `README.md` is a human decision.",
@@ -195,14 +222,16 @@ function report(states, unlisted) {
  * be requested: filtering a list that has no `title` field silently matches
  * nothing and opens a fresh issue on every run.
  */
-function fileIssue(body, { clean }) {
+function fileIssue(body: string, { clean }: { clean: boolean }): void {
   const repo = `${OWNER}/wazootech`;
   const existing = JSON.parse(
     gh(["issue", "list", "--repo", repo, "--state", "open", "--search", ISSUE_TITLE, "--json", "number,title"], {
       allowFail: true,
     }) ?? "[]",
   );
-  const targets = existing.filter((i) => i.title === ISSUE_TITLE);
+  const targets = (existing as { number: number; title: string }[]).filter(
+    (i) => i.title === ISSUE_TITLE,
+  );
 
   if (clean) {
     for (const issue of targets) {
@@ -259,7 +288,7 @@ function main() {
     process.exit(2);
   }
 
-  const states = linkedRepos().map((entry) => ({
+  const states: CheckedRepo[] = linkedRepos().map((entry) => ({
     ...repoState(entry.name),
     strict: entry.strict,
     files: [...entry.files],
@@ -297,6 +326,6 @@ function main() {
   process.exit(drift.length > 0 || unlisted.length > 0 ? 1 : 0);
 }
 
-const byCount = (list, state) => list.filter((x) => x.state === state).length;
+const byCount = (list: readonly CheckedRepo[], state: LinkState): number => list.filter((x) => x.state === state).length;
 
 main();

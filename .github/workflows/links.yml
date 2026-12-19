@@ -59,10 +59,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Check generated files are current
-        run: node scripts/generate.mjs --check
+        run: node scripts/generate.ts --check
 
       - name: Check links and file the drift issue
         # Runs even if the previous step failed: a stale inventory and a broken
         # link are independent problems and both deserve to be reported.
         if: always()
-        run: node scripts/check-links.mjs --file-issue
+        run: node scripts/check-links.ts --file-issue
