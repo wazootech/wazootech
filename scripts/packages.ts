@@ -24,11 +24,8 @@ export const TIER1: readonly string[] = [
   "sparql-engine",
   "wazoo-tools",
   "wazoo-cli",
-  "worlds-libsql",
   "worlds-sqlite",
-  "worlds-postgres",
   "worlds-cloudflare",
-  "worlds-indexeddb",
   "docs.wazoo.dev",
   "wazoo.dev",
 ];
@@ -40,11 +37,8 @@ export const PACKAGES: Readonly<Record<string, string>> = {
   "sparql-engine": "@wazootech/sparql-engine",
   "wazoo-tools": "@wazootech/tools",
   "wazoo-cli": "@wazootech/cli",
-  "worlds-libsql": "@wazootech/worlds-libsql",
   "worlds-sqlite": "@wazootech/worlds-sqlite",
-  "worlds-postgres": "@wazootech/worlds-postgres",
   "worlds-cloudflare": "@wazootech/worlds-cloudflare",
-  "worlds-indexeddb": "@wazootech/worlds-indexeddb",
 };
 
 /** Moved is where a former repository lives now: a directory inside another repository. */
@@ -69,33 +63,16 @@ export const MOVED: Readonly<Record<string, Moved>> = {
     path: "packages/tools",
     description: "AI SDK tools and integration for Wazoo and Worlds knowledge graphs.",
   },
-  "worlds-libsql": {
-    repo: "worlds-sdk-ts",
-    path: "packages/libsql",
-    description:
-      "LibSQL/Turso durable backend for RDF/JS Store and @wazootech/worlds-sdk (hybrid FTS5 + vector search, SPARQL)",
-  },
   "worlds-sqlite": {
     repo: "worlds-sdk-ts",
     path: "packages/sqlite",
     description: "node:sqlite durable backend for RDF/JS Store and @wazootech/worlds-sdk",
-  },
-  "worlds-postgres": {
-    repo: "worlds-sdk-ts",
-    path: "packages/postgres",
-    description: "PostgreSQL quad store and search index for Worlds",
   },
   "worlds-cloudflare": {
     repo: "worlds-sdk-ts",
     path: "packages/cloudflare",
     description:
       "D1-based durable backend for RDF/JS Store and @wazootech/worlds-sdk (Cloudflare Workers)",
-  },
-  "worlds-indexeddb": {
-    repo: "worlds-sdk-ts",
-    path: "packages/indexeddb",
-    description:
-      "IndexedDB storage for Worlds and RDF/JS quad store and SDK factory, browser-native",
   },
 };
 
@@ -130,11 +107,8 @@ export const LIBRARIES: readonly Library[] = [
  */
 export const INSTALL_PACKAGES: readonly string[] = [
   "worlds-sdk-ts",
-  "worlds-libsql",
   "worlds-sqlite",
-  "worlds-postgres",
   "worlds-cloudflare",
-  "worlds-indexeddb",
   "sparql-engine",
   "wazoo-tools",
 ];

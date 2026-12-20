@@ -36,7 +36,7 @@ the repositories that make up the platform.
 | **Agent tooling** | [wazoo-tools](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/tools) | `@wazootech/tools` — AI SDK tools over Worlds knowledge graphs |
 | | [wazoo-cli](https://github.com/wazootech/wazoo-cli) | Command-line access with SHACL validation and SPARQL querying |
 | **Storage** | [worlds-cloudflare](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/cloudflare) | Cloudflare D1 adapter — the backend used by the hosted platform |
-| | [worlds-sqlite](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/sqlite) · [worlds-postgres](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/postgres) · [worlds-libsql](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/libsql) · [worlds-indexeddb](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/indexeddb) | SQLite, PostgreSQL, libSQL/Turso and browser IndexedDB adapters |
+| | [worlds-sqlite](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/sqlite) | SQLite adapter, for a local file |
 | **Docs** | [docs.wazoo.dev](https://github.com/wazootech/docs.wazoo.dev) | Product documentation |
 | | [wazoo.dev](https://github.com/wazootech/wazoo.dev) | The product site |
 
@@ -60,8 +60,8 @@ and nothing here needs to be kept in sync with it beyond the link working.
                           (in-process graph ops)
                                  │
                     ┌────────────┴────────────┐
-              worlds-cloudflare        worlds-sqlite · postgres
-              (hosted, D1)             libsql · indexeddb
+              worlds-cloudflare        worlds-sqlite
+              (hosted, D1)             (local file)
 ```
 
 `worlds-api` is the single source of truth for world **data, lifecycle, storage
