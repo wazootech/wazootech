@@ -13,8 +13,8 @@ the repositories that make up the platform.
 
 - **New here?** Read the table below, then [INSTALL.md](INSTALL.md) for the
   quickstart that matches what you want to do.
-- **Looking for one specific repo?** [REPOS.md](REPOS.md) is the full inventory,
-  generated from the org, with archived and current status.
+- **Looking for one specific repo?** [REPOS.md](REPOS.md) is the inventory of the
+  repositories marked as platform, generated from the org, with archived and current status.
 - **Evaluating Wazoo?** [wazoo.dev](https://wazoo.dev) is the product
   site and [docs.wazoo.dev](https://github.com/wazootech/docs.wazoo.dev) is the
   documentation. This repo does not restate either.

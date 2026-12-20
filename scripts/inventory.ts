@@ -1,6 +1,6 @@
 // Renders REPOS.md, the public inventory, for scripts/generate.ts.
 
-import { MOVED, movedTo, type Repo } from "./packages.ts";
+import { MOVED, PLATFORM_TOPIC, isPlatformRepo, movedTo, type Repo } from "./packages.ts";
 import { BANNER } from "./versions.ts";
 
 const OWNER = "wazootech";
@@ -14,9 +14,9 @@ interface Entry {
 
 const cell = (value: unknown): string => String(value ?? "").replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
 
-/** renderRepos renders REPOS.md from the organization listing, public repositories only. */
+/** renderRepos renders REPOS.md: public repositories with PLATFORM_TOPIC, plus MOVED packages. */
 export function renderRepos(repos: readonly Repo[]): string {
-  const publicRepos = repos.filter((r) => !r.private);
+  const publicRepos = repos.filter((r) => !r.private && isPlatformRepo(r));
   const byName = new Map(repos.map((r) => [r.name, r]));
 
   // Former repositories that moved into another repository stay listed under
@@ -62,9 +62,11 @@ export function renderRepos(repos: readonly Repo[]): string {
 
 # Repository inventory
 
-Every public repository in the \`${OWNER}\` organization: **${currentRepos} current**,
-**${archivedRepos} archived**. Generated from the organization, so it is never
-out of date by neglect.
+Public repositories in the \`${OWNER}\` organization marked with the
+\`${PLATFORM_TOPIC}\` topic: **${currentRepos} current**, **${archivedRepos} archived**.
+Only platform repositories belong in this map. A repository joins the inventory
+when it gets the topic, and leaves it when the topic is removed. Generated from
+the organization, so it is never out of date by neglect.
 ${movedNote}
 Private repositories are omitted — this is a public map.
 

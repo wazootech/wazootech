@@ -22,7 +22,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import type { Repo } from "./packages.ts";
+import { PLATFORM_TOPIC, isPlatformRepo, type Repo } from "./packages.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OWNER = "wazootech";
@@ -194,12 +194,12 @@ function report(states: readonly CheckedRepo[], unlisted: readonly string[]): st
   if (unlisted.length > 0) {
     lines.push(
       "",
-      "## New in the organization",
+      "## New platform repositories",
       "",
       ...unlisted.map((n) => `- \`${n}\` — not in the inventory. Run \`node scripts/generate.ts\`.`),
       "",
-      "New repositories are not automatically part of the platform. Adding one to the",
-      "curated table in `README.md` is a human decision.",
+      `These carry the \`${PLATFORM_TOPIC}\` topic, so they belong in the inventory.`,
+      "Adding one to the curated table in `README.md` is a separate human decision.",
     );
   }
 
@@ -294,8 +294,11 @@ function main() {
     files: [...entry.files],
   }));
   const listed = new Set(states.map((s) => s.name));
+  // Only repositories marked as platform are expected in the inventory.
+  // Public repositories without the topic are outside the platform on purpose
+  // and are not reported as missing.
   const unlisted = org
-    .filter((r) => !r.private && !r.archived && !listed.has(r.name))
+    .filter((r) => !r.private && !r.archived && isPlatformRepo(r) && !listed.has(r.name))
     .map((r) => r.name)
     .sort();
 
