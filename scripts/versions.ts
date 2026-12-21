@@ -5,6 +5,8 @@ import {
   INSTALL_PACKAGES,
   LIBRARIES,
   PACKAGES,
+  PINNED,
+  RELEASE,
   TIER1,
   movedTo,
   type Repo,
@@ -105,6 +107,15 @@ async function libraryRows(): Promise<string[]> {
   }
   return rows;
 }
+async function pinnedRows(): Promise<string[]> {
+  const rows: string[] = [];
+  for (const [pkg, pinned] of Object.entries(PINNED)) {
+    const latest = await packageVersion(pkg);
+    rows.push(`| \`${pkg}\` | ${pinned} | ${latest ?? "_unpublished_"} |`);
+  }
+  return rows;
+}
+
 /** renderVersion renders VERSION.md from the organization listing and npm. */
 export async function renderVersion(repos: readonly Repo[]): Promise<string> {
   return `${BANNER}
@@ -112,11 +123,17 @@ export async function renderVersion(repos: readonly Repo[]): Promise<string> {
 
 # Versions
 
-**This map does not pin a platform release.** There is no coherent cross-repo
-release process for Wazoo yet — the repositories version and publish
-independently. This file records what each part looked like when the map was
-last regenerated; it is a record, not a lockfile. Do not treat two rows agreeing
-as a supported combination.
+## Platform release ${RELEASE}
+
+The platform release is one exact version of each package, tested together:
+\`scripts/smoke.ts\` installs this set into an empty project, checks that it
+resolves to one copy of each, and loads it on Node.js, Bun and Deno. Install
+these versions to use ${RELEASE}. A newer version may work, but it is not part
+of the release.
+
+| Package | ${RELEASE} | Latest on npm |
+| --- | --- | --- |
+${(await pinnedRows()).join("\n")}
 
 ## Map version
 
@@ -133,12 +150,5 @@ ${(await platformRows(repos)).join("\n")}
 | Package | Source | Latest |
 | --- | --- | --- |
 ${(await libraryRows()).join("\n")}
-
-## Why there are no commit hashes
-
-arsumbris pins one tag across every part of its system, so a version there is
-meaningful. Wazoo has no equivalent, and writing commit hashes here would imply
-a coherence that does not exist. Whether to adopt one is an open question, tracked
-with the rest of this repository's upkeep decisions.
 `;
 }

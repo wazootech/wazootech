@@ -112,3 +112,24 @@ export const INSTALL_PACKAGES: readonly string[] = [
   "sparql-engine",
   "wazoo-tools",
 ];
+
+/** RELEASE is the name of the pinned platform release that VERSION.md records. */
+export const RELEASE = "alpha.1";
+
+/**
+ * PINNED is the platform release: one exact npm version of each package, tested
+ * together by scripts/smoke.ts. Edit it by hand, only to cut a new release, and
+ * change RELEASE with it.
+ */
+export const PINNED: Readonly<Record<string, string>> = {
+  "@wazootech/worlds-sdk": "0.16.7",
+  "@wazootech/worlds-sqlite": "0.16.7",
+  "@wazootech/worlds-cloudflare": "0.16.7",
+  "@wazootech/tools": "0.16.7",
+  "@wazootech/sparql-engine": "0.5.20",
+  "@wazootech/reasoner": "0.4.7",
+  "@wazootech/worlds-kit": "0.1.2",
+  "@wazootech/client": "0.7.4",
+  "@wazootech/worlds-client": "0.9.0",
+  "@wazootech/cli": "0.1.1",
+};
