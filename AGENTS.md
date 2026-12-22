@@ -94,7 +94,7 @@ run over its own archived section, and a radar that cries wolf on day one is a
 radar nobody reads.
 
 It also diffs the organization's repository list against `REPOS.md` so **new**
-repositories are surfaced, and files the result as a single open issue.
+repositories marked with the `wazootech-platform` topic are surfaced, and files the result as a single open issue.
 
 ### The workflow needs no credential
 
@@ -133,16 +133,20 @@ Only `README.md`'s platform table is curated, and it stays small on purpose.
 3. Add it to `TIER1` in `scripts/packages.ts`. If it publishes a package,
    add it to `PACKAGES` (or `LIBRARIES` for a client inside another
    repository), and to `INSTALL_PACKAGES` if `INSTALL.md` should list it.
-4. `node scripts/generate.ts` — the inventory picks it up automatically.
+4. Give the repository the `wazootech-platform` topic, then run
+   `node scripts/generate.ts`. The inventory lists public repositories that
+   carry that topic, so the topic is what adds it.
 
-The generator cannot decide what is "platform". A human adds the row; the
+The generator cannot decide what is "platform". A human decides, by adding the
+`wazootech-platform` topic to the repository and the row to the curated table; the
 generator only keeps the inventory honest.
 
 ## Public and private
 
 This repository is public. **No private repository name appears in it** — not in
 `README.md`, not in `INSTALL.md`, and not in the generated `REPOS.md`. The
-generator filters the inventory to public repositories and says nothing further
+generator filters the inventory to public repositories with the `wazootech-platform`
+topic and says nothing further
 about the rest, not even how many there are.
 
 If a task requires documenting private repositories, that documentation belongs

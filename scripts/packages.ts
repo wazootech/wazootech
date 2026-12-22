@@ -8,6 +8,22 @@ export interface Repo {
   private: boolean;
   archived: boolean;
   isEmpty?: boolean;
+  /** Repository topics. The organization listing includes them. */
+  topics?: string[];
+}
+
+/**
+ * PLATFORM_TOPIC marks a repository as part of the Wazoo/Worlds platform.
+ * REPOS.md lists the public repositories that carry it, and nothing else.
+ * The organization has no custom properties, so a repository topic is the
+ * marker: it is set on the repository itself and readable by any token that
+ * can list the organization's public repositories.
+ */
+export const PLATFORM_TOPIC = "wazootech-platform";
+
+/** isPlatformRepo is true when a repository carries PLATFORM_TOPIC. */
+export function isPlatformRepo(repo: Repo): boolean {
+  return repo.topics?.includes(PLATFORM_TOPIC) ?? false;
 }
 
 /**
