@@ -40,11 +40,8 @@ export const TIER1: readonly string[] = [
   "sparql-engine",
   "wazoo-tools",
   "wazoo-cli",
-  "worlds-libsql",
   "worlds-sqlite",
-  "worlds-postgres",
   "worlds-cloudflare",
-  "worlds-indexeddb",
   "docs.wazoo.dev",
   "wazoo.dev",
 ];
@@ -56,11 +53,8 @@ export const PACKAGES: Readonly<Record<string, string>> = {
   "sparql-engine": "@wazootech/sparql-engine",
   "wazoo-tools": "@wazootech/tools",
   "wazoo-cli": "@wazootech/cli",
-  "worlds-libsql": "@wazootech/worlds-libsql",
   "worlds-sqlite": "@wazootech/worlds-sqlite",
-  "worlds-postgres": "@wazootech/worlds-postgres",
   "worlds-cloudflare": "@wazootech/worlds-cloudflare",
-  "worlds-indexeddb": "@wazootech/worlds-indexeddb",
 };
 
 /** Moved is where a former repository lives now: a directory inside another repository. */
@@ -85,33 +79,16 @@ export const MOVED: Readonly<Record<string, Moved>> = {
     path: "packages/tools",
     description: "AI SDK tools and integration for Wazoo and Worlds knowledge graphs.",
   },
-  "worlds-libsql": {
-    repo: "worlds-sdk-ts",
-    path: "packages/libsql",
-    description:
-      "LibSQL/Turso durable backend for RDF/JS Store and @wazootech/worlds-sdk (hybrid FTS5 + vector search, SPARQL)",
-  },
   "worlds-sqlite": {
     repo: "worlds-sdk-ts",
     path: "packages/sqlite",
     description: "node:sqlite durable backend for RDF/JS Store and @wazootech/worlds-sdk",
-  },
-  "worlds-postgres": {
-    repo: "worlds-sdk-ts",
-    path: "packages/postgres",
-    description: "PostgreSQL quad store and search index for Worlds",
   },
   "worlds-cloudflare": {
     repo: "worlds-sdk-ts",
     path: "packages/cloudflare",
     description:
       "D1-based durable backend for RDF/JS Store and @wazootech/worlds-sdk (Cloudflare Workers)",
-  },
-  "worlds-indexeddb": {
-    repo: "worlds-sdk-ts",
-    path: "packages/indexeddb",
-    description:
-      "IndexedDB storage for Worlds and RDF/JS quad store and SDK factory, browser-native",
   },
 };
 
@@ -146,11 +123,29 @@ export const LIBRARIES: readonly Library[] = [
  */
 export const INSTALL_PACKAGES: readonly string[] = [
   "worlds-sdk-ts",
-  "worlds-libsql",
   "worlds-sqlite",
-  "worlds-postgres",
   "worlds-cloudflare",
-  "worlds-indexeddb",
   "sparql-engine",
   "wazoo-tools",
 ];
+
+/** RELEASE is the name of the pinned platform release that VERSION.md records. */
+export const RELEASE = "alpha.1";
+
+/**
+ * PINNED is the platform release: one exact npm version of each package, tested
+ * together by scripts/smoke.ts. Edit it by hand, only to cut a new release, and
+ * change RELEASE with it.
+ */
+export const PINNED: Readonly<Record<string, string>> = {
+  "@wazootech/worlds-sdk": "0.16.9",
+  "@wazootech/worlds-sqlite": "0.16.9",
+  "@wazootech/worlds-cloudflare": "0.16.9",
+  "@wazootech/tools": "0.16.9",
+  "@wazootech/sparql-engine": "0.5.20",
+  "@wazootech/reasoner": "0.4.7",
+  "@wazootech/worlds-kit": "0.1.2",
+  "@wazootech/client": "0.7.4",
+  "@wazootech/worlds-client": "0.9.0",
+  "@wazootech/cli": "0.1.1",
+};

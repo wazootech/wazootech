@@ -44,20 +44,18 @@ Use the hosted platform if you want worlds without running anything.
 ## 2. Build on Worlds locally
 
 You want in-process graph operations against storage you control. Install the
-SDK, the SPARQL engine, and a storage adapter. Every popular backend has a
-blessed, maintained implementation - SQLite, PostgreSQL, LibSQL/Turso,
-Cloudflare D1, and browser IndexedDB - so pick the one you already run:
+SDK, the SPARQL engine, and a storage adapter: SQLite for a local file, or
+Cloudflare D1 on Workers.
 
 ```sh
-# SQLite here is just an example; swap worlds-sqlite for worlds-postgres,
-# worlds-libsql, worlds-cloudflare, or worlds-indexeddb.
+# On Cloudflare Workers, swap worlds-sqlite for worlds-cloudflare.
 npm install @wazootech/worlds-sdk @wazootech/sparql-engine @wazootech/worlds-sqlite
 bun add @wazootech/worlds-sdk @wazootech/sparql-engine @wazootech/worlds-sqlite
 deno add npm:@wazootech/worlds-sdk npm:@wazootech/sparql-engine npm:@wazootech/worlds-sqlite
 ```
 
-Some adapters also need a database driver, such as `@libsql/client` for
-`@wazootech/worlds-libsql`. Each adapter's README has its full install command.
+The PostgreSQL, libSQL and IndexedDB adapters are
+[parked](https://github.com/wazootech/worlds-sdk-ts/blob/main/ARCHITECTURE.md#parked-backends).
 
 The packages were on JSR as `@worlds/*` and `@wazoo/*` before. Those get no new
 versions. If your app uses them, move all of them at once, because mixed names
@@ -76,14 +74,11 @@ release can't change your page.
 
 | Package | Registry | Latest | Repository |
 | --- | --- | --- | --- |
-| `@wazootech/worlds-sdk` | npm | 0.16.3 | [worlds-sdk-ts](https://github.com/wazootech/worlds-sdk-ts) |
-| `@wazootech/worlds-libsql` | npm | 0.16.3 | [worlds-libsql](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/libsql) |
-| `@wazootech/worlds-sqlite` | npm | 0.16.3 | [worlds-sqlite](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/sqlite) |
-| `@wazootech/worlds-postgres` | npm | 0.16.3 | [worlds-postgres](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/postgres) |
-| `@wazootech/worlds-cloudflare` | npm | 0.16.3 | [worlds-cloudflare](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/cloudflare) |
-| `@wazootech/worlds-indexeddb` | npm | 0.16.3 | [worlds-indexeddb](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/indexeddb) |
-| `@wazootech/sparql-engine` | npm | 0.5.19 | [sparql-engine](https://github.com/wazootech/sparql-engine) |
-| `@wazootech/tools` | npm | 0.16.3 | [wazoo-tools](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/tools) |
+| `@wazootech/worlds-sdk` | npm | 0.16.9 | [worlds-sdk-ts](https://github.com/wazootech/worlds-sdk-ts) |
+| `@wazootech/worlds-sqlite` | npm | 0.16.9 | [worlds-sqlite](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/sqlite) |
+| `@wazootech/worlds-cloudflare` | npm | 0.16.9 | [worlds-cloudflare](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/cloudflare) |
+| `@wazootech/sparql-engine` | npm | 0.5.20 | [sparql-engine](https://github.com/wazootech/sparql-engine) |
+| `@wazootech/tools` | npm | 0.16.9 | [wazoo-tools](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/tools) |
 
 <!-- /versions-table -->
 
@@ -91,12 +86,10 @@ Versions come from each registry at the time this file was written and are
 regenerated weekly — see [VERSION.md](VERSION.md). A repository with a package
 version here is not a promise that the package is feature-complete.
 
-All five adapters ship a `create*WorldsSdk` factory and pass the shared parity
-suite, so the choice is deployment-shaped rather than a completeness ladder: the
-hosted platform runs on `@wazootech/worlds-cloudflare` (D1), a local process
-usually wants `@wazootech/worlds-sqlite`, and a managed remote database wants
-`@wazootech/worlds-libsql`. Each repository's README states what its adapter
-still lacks. If you are implementing a new backend, follow the parity suite in
+Both adapters ship a `create*WorldsSdk` factory and pass the shared parity suite.
+The hosted platform runs on `@wazootech/worlds-cloudflare` (D1), and a local
+process usually wants `@wazootech/worlds-sqlite`. If you are implementing a new
+backend, follow the parity suite in
 [worlds-sdk-ts](https://github.com/wazootech/worlds-sdk-ts).
 
 For React, [worlds-kit](https://github.com/wazootech/worlds-kit) is the

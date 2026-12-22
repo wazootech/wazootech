@@ -59,6 +59,15 @@ type stripping. That needs Node 22.18 or later (Node 24 on the current
 generator daily and opens or updates a pull request from `map/regenerate` when
 anything but the timestamps changed, so versions do not wait on a person.
 
+## The platform release
+
+`PINNED` in `scripts/packages.ts` is the platform release: one exact npm
+version of each package. Change it by hand, only to cut a release, and rename
+`RELEASE` with it. [`.github/workflows/smoke.yml`](.github/workflows/smoke.yml)
+runs `node scripts/smoke.ts` on every pull request and daily. It installs the
+set into an empty project, fails if any package resolves to a second copy, and
+loads every library on Node.js, Bun and Deno.
+
 ## The upkeep workflow is not optional
 
 ```sh
