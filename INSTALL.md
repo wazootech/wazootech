@@ -116,13 +116,16 @@ npm install @wazootech/tools @wazootech/worlds-sdk @wazootech/sparql-engine ai z
 | Capability                             | Package            | Repository                                                |
 | -------------------------------------- | ------------------ | --------------------------------------------------------- |
 | AI SDK tools over Worlds graphs        | `@wazootech/tools` | [wazoo-tools](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/tools)   |
-| SPARQL from the command line           | not published      | [wazoo-cli](https://github.com/wazootech/wazoo-cli)       |
+| SPARQL from the command line           | `@wazootech/cli`   | [wazoo-cli](https://github.com/wazootech/wazoo-cli)       |
 
 [wazoo-cli](https://github.com/wazootech/wazoo-cli) is the verifiable route into
 a graph — SHACL validation and SPARQL querying from a terminal, which makes it
-the fastest way to check that what an agent claims is actually in the store. It
-is not published as a package, so build it from the repository; its README has
-the commands.
+the fastest way to check that what an agent claims is actually in the store.
+Install it globally (Node.js 22 or newer) to get the `wazoo` command:
+
+```sh
+npm install -g @wazootech/cli
+```
 
 ---
 
