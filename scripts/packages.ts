@@ -138,10 +138,10 @@ export const RELEASE = "alpha.1";
  * change RELEASE with it.
  */
 export const PINNED: Readonly<Record<string, string>> = {
-  "@wazootech/worlds-sdk": "0.16.9",
-  "@wazootech/worlds-sqlite": "0.16.9",
-  "@wazootech/worlds-cloudflare": "0.16.9",
-  "@wazootech/tools": "0.16.9",
+  "@wazootech/worlds-sdk": "0.16.11",
+  "@wazootech/worlds-sqlite": "0.16.11",
+  "@wazootech/worlds-cloudflare": "0.16.11",
+  "@wazootech/tools": "0.16.11",
   "@wazootech/sparql-engine": "0.5.20",
   "@wazootech/reasoner": "0.4.7",
   "@wazootech/worlds-kit": "0.1.2",
