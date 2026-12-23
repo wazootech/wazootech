@@ -74,11 +74,11 @@ release can't change your page.
 
 | Package | Registry | Latest | Repository |
 | --- | --- | --- | --- |
-| `@wazootech/worlds-sdk` | npm | 0.16.9 | [worlds-sdk-ts](https://github.com/wazootech/worlds-sdk-ts) |
-| `@wazootech/worlds-sqlite` | npm | 0.16.9 | [worlds-sqlite](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/sqlite) |
-| `@wazootech/worlds-cloudflare` | npm | 0.16.9 | [worlds-cloudflare](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/cloudflare) |
+| `@wazootech/worlds-sdk` | npm | 0.16.11 | [worlds-sdk-ts](https://github.com/wazootech/worlds-sdk-ts) |
+| `@wazootech/worlds-sqlite` | npm | 0.16.11 | [worlds-sqlite](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/sqlite) |
+| `@wazootech/worlds-cloudflare` | npm | 0.16.11 | [worlds-cloudflare](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/cloudflare) |
 | `@wazootech/sparql-engine` | npm | 0.5.20 | [sparql-engine](https://github.com/wazootech/sparql-engine) |
-| `@wazootech/tools` | npm | 0.16.9 | [wazoo-tools](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/tools) |
+| `@wazootech/tools` | npm | 0.16.11 | [wazoo-tools](https://github.com/wazootech/worlds-sdk-ts/tree/main/packages/tools) |
 
 <!-- /versions-table -->
 
