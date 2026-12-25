@@ -1,6 +1,6 @@
 # Wazoo
 
-**World models as a service for AI agents.**
+**Wazoo builds verifiable memory for AI agents.**
 
 Wazoo is not one repository. It is a set of repositories that sit side by side: a
 control plane for organizations, worlds, tokens and usage; a data plane that
