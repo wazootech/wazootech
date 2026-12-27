@@ -136,16 +136,19 @@ export const RELEASE = "alpha.1";
  * PINNED is the platform release: one exact npm version of each package, tested
  * together by scripts/smoke.ts. Edit it by hand, only to cut a new release, and
  * change RELEASE with it.
+ *
+ * A package that the live services run is pinned to the version they run. The
+ * others are pinned to the newest version that installs with those.
  */
 export const PINNED: Readonly<Record<string, string>> = {
-  "@wazootech/worlds-sdk": "0.16.11",
-  "@wazootech/worlds-sqlite": "0.16.11",
-  "@wazootech/worlds-cloudflare": "0.16.11",
-  "@wazootech/tools": "0.16.11",
-  "@wazootech/sparql-engine": "0.5.20",
-  "@wazootech/reasoner": "0.4.7",
-  "@wazootech/worlds-kit": "0.1.2",
+  "@wazootech/worlds-sdk": "0.16.14",
+  "@wazootech/worlds-sqlite": "0.16.14",
+  "@wazootech/worlds-cloudflare": "0.16.14",
+  "@wazootech/tools": "0.16.14",
+  "@wazootech/sparql-engine": "0.5.19",
+  "@wazootech/reasoner": "0.5.0",
+  "@wazootech/worlds-kit": "0.1.3",
   "@wazootech/client": "0.7.4",
   "@wazootech/worlds-client": "0.9.0",
-  "@wazootech/cli": "0.1.1",
+  "@wazootech/cli": "0.1.2",
 };
