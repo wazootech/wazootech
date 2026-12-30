@@ -141,10 +141,10 @@ export const RELEASE = "alpha.1";
  * others are pinned to the newest version that installs with those.
  */
 export const PINNED: Readonly<Record<string, string>> = {
-  "@wazootech/worlds-sdk": "0.16.14",
-  "@wazootech/worlds-sqlite": "0.16.14",
-  "@wazootech/worlds-cloudflare": "0.16.14",
-  "@wazootech/tools": "0.16.14",
+  "@wazootech/worlds-sdk": "0.16.15",
+  "@wazootech/worlds-sqlite": "0.16.15",
+  "@wazootech/worlds-cloudflare": "0.16.15",
+  "@wazootech/tools": "0.16.15",
   "@wazootech/sparql-engine": "0.5.19",
   "@wazootech/reasoner": "0.5.0",
   "@wazootech/worlds-kit": "0.1.3",
