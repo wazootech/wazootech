@@ -148,7 +148,7 @@ export const PINNED: Readonly<Record<string, string>> = {
   "@wazootech/sparql-engine": "0.6.1",
   "@wazootech/reasoner": "0.5.1",
   "@wazootech/worlds-kit": "0.1.3",
-  "@wazootech/client": "0.7.4",
-  "@wazootech/worlds-client": "0.9.0",
+  "@wazootech/client": "0.7.5",
+  "@wazootech/worlds-client": "0.9.1",
   "@wazootech/cli": "0.1.2",
 };
